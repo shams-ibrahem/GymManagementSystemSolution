@@ -4,18 +4,21 @@ using System.Reflection;
 
 namespace GymManagementSystem.Context
 {
-    public class GymDbContext:DbContext
+    public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer("Server=.\\SQLEXPRESS;Database=GymDb;Trusted_Connection=True;TrustServerCertificate=True");
-        }
+        public GymDbContext(DbContextOptions options) : base(options) { }
+ 
+
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer("Server=.\\SQLEXPRESS;Database=GymDb;Trusted_Connection=True;TrustServerCertificate=True");
+        //}
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
             modelBuilder.Entity<Plan>()
-                .Property(p => p.price)
+                .Property(p => p.Price)
                 .HasPrecision(18, 2);
         }
 
