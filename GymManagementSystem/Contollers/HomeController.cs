@@ -1,4 +1,4 @@
-using GymManagementSystem.Models;
+﻿using GymManagementSystem.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
