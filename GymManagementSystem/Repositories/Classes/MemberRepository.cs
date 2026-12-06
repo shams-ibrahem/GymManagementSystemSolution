@@ -6,25 +6,13 @@ using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories.Classes
 {
-    public class MemberRepository:IMemberRepository
+    public class MemberRepository:GenaricRepository<Member> ,IMemberRepository
     {
         private readonly GymDbContext _dbContext;
 
-        public MemberRepository(GymDbContext dbContext)
+        public MemberRepository(GymDbContext dbContext):base(dbContext) 
         {
             _dbContext = dbContext;
-        }
-
-        public async Task<Member?> FirstOtDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
-        {
-            IQueryable<Member> query = tracking ? _dbContext.Members : _dbContext.Members.AsNoTracking();
-
-            return await query.FirstOrDefaultAsync(predicate, ct);
-        }
-
-        public async Task<IEnumerable<Member>> GetALLAsync(CancellationToken ct = default)
-        {
-            return await _dbContext.Members.AsNoTracking().ToListAsync(ct);
         }
 
         public async Task<Member?> GetMemberWithCurrentOrUpcomingMembershipAsync(int memberId, DateTime now, CancellationToken ct = default)
