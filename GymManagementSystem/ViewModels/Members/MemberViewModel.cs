@@ -10,5 +10,6 @@ namespace GymManagementSystem.ViewModels.Members
         public string Email { get; set; } = default!;
         public string Phone { get; set; } = default!;
         public Gender Gender { get; set; }
+
     }
 }
