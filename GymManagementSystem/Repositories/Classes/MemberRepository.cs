@@ -19,5 +19,10 @@ namespace GymManagementSystem.Repositories.Classes
         {
             return await _dbContext.Members.AsNoTracking().Include(m => m.Membership.Where(mp => mp.EndDate > now).OrderBy(mp => mp.StartDate).Take(1)).ThenInclude(mp => mp.Plan).FirstOrDefaultAsync(m => m.Id == memberId, ct);
         }
+
+        public Task<string?> GetPhotoAsync(int memberId, CancellationToken ct = default)
+        {
+           return _set.AsNoTracking().Where(m => m.Id == memberId).Select(m => m.Photo).FirstOrDefaultAsync(ct);
+        }
     }
 }

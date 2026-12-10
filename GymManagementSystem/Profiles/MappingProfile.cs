@@ -58,6 +58,9 @@ namespace GymManagementSystem.Profiles
             CreateMap<Membership, MembershipViewModel>()
                 .ForMember(dist => dist.MemberName, opt => opt.MapFrom(src => src.Member.Name))
                 .ForMember(dist => dist.PlanName, opt => opt.MapFrom(src => src.Plan.Name));
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
         }
 
         private void MapTrainer()
