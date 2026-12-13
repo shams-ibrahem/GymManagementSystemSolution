@@ -17,6 +17,6 @@ namespace GymManagementSystem.Repositories.Interfaces
 
         Task<int> DeleteAsync(TEntity entity, CancellationToken ct = default);
 
-        Task<int> CountAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct = default);
+        Task<int> CountAsync(Expression<Func<TEntity, bool>>? predicate = null, CancellationToken ct = default);
     }
 }

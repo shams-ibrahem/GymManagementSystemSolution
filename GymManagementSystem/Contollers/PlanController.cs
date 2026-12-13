@@ -5,6 +5,7 @@ using GymManagementSystem.Repositories.Classes;
 using GymManagementSystem.Repositories.Interfaces;
 using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels.Plans;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations.Operations;
@@ -12,6 +13,7 @@ using System.Numerics;
 
 namespace GymManagementSystem.Controllers
 {
+    [Authorize]
     public class PlanController : Controller
     {
         private readonly IMembershipRepository _membershipRepository;

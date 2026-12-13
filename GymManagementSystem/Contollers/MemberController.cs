@@ -1,10 +1,12 @@
 ﻿using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels.Members;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 
 namespace GymManagementSystem.Contollers
 {
+    [Authorize]
     public class MemberController : Controller
     {
         private readonly IMemberService _memberService;
@@ -90,6 +92,7 @@ namespace GymManagementSystem.Contollers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id, CancellationToken ct)
         {
             var member = await _memberService.GetMemberDetailsAsync(id, ct);
